@@ -1,0 +1,22 @@
+OAB 2ª FASE: DIREITO PENAL E PROCESSUAL PENAL
+
+Como abrir
+  Dê dois cliques em index.html. Funciona sem internet, menos os links para
+  os PDFs da FGV. O progresso fica no navegador: use sempre o mesmo e
+  exporte uma cópia na página Trilha.
+
+O que atualizar
+  dados/base.js        datas, regras e links do Exame
+  dados/plano.js       cronograma e casos inéditos com espelho
+  dados/provas.js      provas reais: item, assunto, pontos e resumo do padrão.
+                       O peso de cada assunto no site sai deste arquivo
+
+Outros arquivos
+  dados/t-*.js         temas, cartões e questões rápidas. Acrescente cartões e
+                       questões só no fim da lista, para não trocar o progresso salvo
+  scripts/paginas.js   gera os endereços do site publicado
+  assets/              aparência e funcionamento
+
+Publicação
+  Cada envio para o ramo main publica o site pelo GitHub Actions.
+  No GitHub: Settings, Pages, Source: GitHub Actions.
