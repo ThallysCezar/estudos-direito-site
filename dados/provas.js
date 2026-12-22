@@ -1,4 +1,4 @@
-/* PROVAS REAIS DE PENAL, 37º A 47º. Resumos nossos do padrão da FGV.
+/* PROVAS REAIS DE PENAL, 30º A 47º. Resumos nossos do padrão da FGV.
    Pontos conferidos na tabela do padrão. O pedido foi somado à tese dele. "Peça certa" junta endereçamento, prazo, fechamento e pedidos gerais.
    P(...): exame, ano, peça, assunto da peça, enunciado, padrão, itens.
    item: [número, tópico, pontos, o que pedia, resposta do padrão, aviso opcional] */
@@ -182,3 +182,118 @@ P(37,"2023.1","Memoriais","c-memo","5 dias. Último dia: 17/04/2023",F+"640/1661
 ["3B","e-pes",0.60,"Injúria em conversa particular","Falta a intenção de ofender: atipicidade."],
 ["4A","g-pes",0.65,"Comparsa que sabia da arma","A arma é circunstância objetiva e se comunica, art. 30 do CP."],
 ["4B","r-apel",0.60,"Corréu que não recorreu","Recebe o efeito do recurso, art. 580 do CPP, se o motivo não for pessoal."]]);
+
+P(36,"2022.3","Resposta à acusação","c-resp","10 dias. Último dia: 28/11/2022",O+"2022/12/ee004a41-4610-4b19-8ebf-945574a4c449.pdf",F+"639/292527_GABARITO%20JUSTIFICADO%20-%20DIREITO%20PENAL.pdf",[
+["P1","c-resp",0.70,"Peça certa, endereçamento, prazo e testemunhas","Resposta à acusação, arts. 396 e 396-A do CPP, à 2ª Vara Criminal de Vitória, com rol de testemunhas."],
+["P2","o-pro",1.65,"Denúncia por lesão sem exame da vítima","Falta justa causa. O crime deixa vestígio e exige corpo de delito, art. 158 do CPP. Pedir a rejeição, art. 395, III."],
+["P3","o-jec",1.10,"Suspensão do processo que o MP não ofereceu","Cabe, art. 89 da Lei 9.099/1995: a pena mínima não passa de 1 ano, e a contravenção anterior não é crime."],
+["P4","g-cul",1.55,"Réu embriagado sem querer","Embriaguez completa por caso fortuito, art. 28, § 1º, do CP. Pedir a absolvição sumária, art. 397, II, do CPP."],
+["1A","n-con",0.65,"Falsificação usada só para o estelionato","O falso é absorvido, Súmula 17 do STJ."],
+["1B","o-aca",0.60,"Estelionato sem representação da vítima","Falta condição da ação, art. 171, § 5º, do CP. A denúncia deve ser rejeitada, art. 395, II, do CPP.","A Lei 15.397/2026 revogou o § 5º. Para fato a partir de 04/05/2026, o estelionato é de ação incondicionada, e esta tese não serve."],
+["2A","g-tip",0.65,"Descaminho com imposto de R$ 750","Insignificância. O valor fica abaixo do limite de R$ 20.000 aceito pelos tribunais. Falta tipicidade material."],
+["2B","o-jec",0.60,"Suspensão do processo negada por condenação a multa","A multa anterior não impede, art. 77, § 1º, do CP. Se o MP recusa, o juiz remete ao órgão superior, Súmula 696 do STF."],
+["3A","r-sup",0.65,"Recurso em sentido estrito que não teve seguimento","Carta testemunhável, art. 639, I, do CPP."],
+["3B","o-exe",0.60,"Trabalho do preso no semiaberto","Dá direito à remição, art. 126 da LEP."],
+["4A","o-anp",0.60,"Acordo de não persecução para dois investigados","Não cabe para o reincidente nem para quem teve suspensão do processo nos 5 anos anteriores, art. 28-A, § 2º, II e III, do CPP."],
+["4B","n-reg",0.65,"Regime inicial de quem não é reincidente","Aberto, se a pena não passa de 4 anos, art. 33, § 2º, c, do CP."]]);
+
+P(35,"2022.2","Apelação","r-apel","5 dias. Último dia: 18/07/2022",O+"2022/08/14683d30-96a4-464b-9345-8cbe144d90c8.pdf",F+"638/260366_GABARITO%20JUSTIFICADO%20-%20DIREITO%20PENAL.pdf",[
+["P1","r-apel",1.00,"Peça certa, endereçamento, prazo e pedidos","Apelação, art. 593, I, do CPP, à 2ª Vara Criminal de Florianópolis, com razões ao TJSC."],
+["P2","o-pro",0.60,"Prova antecipada só porque o tempo passa","Nulidade. A antecipação exige motivo concreto, arts. 225 e 564, IV, do CPP e Súmula 455 do STJ."],
+["P3","e-out",1.05,"Incêndio que não pôs ninguém em perigo","O art. 250 do CP exige perigo comum concreto. Absolvição por atipicidade ou, no máximo, dano."],
+["P4","g-cul",0.85,"Réu embriagado sem querer","Embriaguez completa por caso fortuito, art. 28, § 1º, do CP: isenção de pena."],
+["P5","n-dos",1.00,"Pena-base, agravante e confissão","Fato posterior não é antecedente. A agravante do art. 61, II, d, repete o que já é do tipo. Aplicar a confissão, art. 65, III, d."],
+["P6","n-reg",0.25,"Regime inicial","Aberto, art. 33, § 2º, c, do CP."],
+["P7","n-sub",0.25,"Troca da pena de prisão","Restritivas de direitos, art. 44 do CP."],
+["1A","r-rese",0.65,"Apelação que o juiz não admitiu","Recurso em sentido estrito, art. 581, XV, do CPP."],
+["1B","n-sub",0.60,"Sursis para quem já foi condenado a multa","A multa anterior não impede, art. 77, § 1º, do CP."],
+["2A","e-pes",0.60,"Perseguição com um só episódio","Atípica. O art. 147-A do CP exige repetição."],
+["2B","o-jec",0.65,"Promotor que se recusa a propor a transação","Pedir a remessa ao órgão superior do Ministério Público."],
+["3A","n-pun",0.60,"Lesão leve sem representação em 6 meses","Decadência, art. 38 do CPP. Extingue a punibilidade, art. 107, IV, do CP."],
+["3B","g-ili",0.65,"Reação a uma agressão","Legítima defesa, arts. 23, II, e 25 do CP."],
+["4A","o-cit",0.60,"Intimação entregue ao irmão gêmeo do réu","Nulidade, art. 564, IV, do CPP e art. 5º, LIV e LV, da CF."],
+["4B","e-pes",0.65,"Relação consentida com pessoa de 14 anos completos","Atípica como estupro de vulnerável. O art. 217-A do CP protege o menor de 14."]]);
+
+P(34,"2022.1","Recurso em sentido estrito","r-rese","5 dias. Último dia: 12/04/2021",F+"637/1666332_XXXIV%20Exame%20Penal%20-%20SEGUNDA%20FASE.pdf",F+"637/263145_GABARITO%20JUSTIFICADO%20-%20DIREITO%20PENAL.pdf",[
+["P1","r-rese",1.20,"Peça certa, retratação, prazo e pedidos","Recurso em sentido estrito contra a pronúncia, art. 581, IV, do CPP, ao Júri de São Paulo, com razões ao TJSP. Pedir a retratação, art. 589, que sozinha vale 0,40."],
+["P2","o-nul",0.95,"Testemunhas ouvidas fora da ordem","Nulidade. A inversão da ordem do art. 411 do CPP fere o contraditório e a ampla defesa, art. 5º, LV, da CF."],
+["P3","g-cul",1.10,"Réu embriagado sem querer","Embriaguez completa por caso fortuito, art. 28, § 1º, do CP. Pedir a absolvição sumária, art. 415, IV, do CPP."],
+["P4","o-jur",1.05,"Agente que não quis matar","Desclassificação, art. 419 do CPP, para lesão corporal seguida de morte, art. 129, § 3º, do CP."],
+["P5","n-dos",0.70,"Causa de aumento na pronúncia","Afastar. O aumento do art. 121, § 4º, por não prestar socorro, só vale para o homicídio culposo."],
+["1A","o-pro",0.65,"Reconhecimento feito sem seguir a lei","Prova inválida. Faltaram as formalidades do art. 226 do CPP."],
+["1B","n-dos",0.60,"Reparação do dano em crime com grave ameaça","Não cabe o arrependimento posterior, art. 16 do CP. Cabe a atenuante do art. 65, III, b."],
+["2A","o-pro",0.60,"Conversa gravada entre cliente e advogado","Não pode ser usada. O sigilo é protegido pelo art. 7º, II e III, do Estatuto da OAB."],
+["2B","o-pro",0.65,"Perícia de voz sem a concordância do réu","Ninguém é obrigado a produzir prova contra si."],
+["3A","o-cit",0.60,"Réu que se esconde do oficial de justiça","Citação por hora certa, art. 362 do CPP."],
+["3B","e-adm",0.65,"Documento verdadeiro com conteúdo falso","Falsidade ideológica, art. 299 do CP, e não falsificação de documento particular, art. 298."],
+["4A","o-pro",0.65,"Venda de remédio impróprio sem perícia","O crime deixa vestígio. Falta o exame de corpo de delito, art. 158 do CPP, e a prova cabe à acusação."],
+["4B","g-erro",0.60,"Vendedor que não soube do aviso do fabricante","Sem prova do crime e sem dolo: erro de tipo, art. 20 do CP. Absolvição, art. 386, III, IV ou V, do CPP."]]);
+
+P(33,"2021.2","Apelação","r-apel","5 dias. Último dia: 09/12/2019",O+"2021/12/70b3c533-2af3-480c-895a-8e7def4d7d1e.pdf",F+"636/772381_GABARITO%20JUSTIFICADO%20-%20DIREITO%20PENAL%202022%20-%20final.pdf",[
+["P1","r-apel",0.90,"Peça certa, endereçamento, prazo e pedidos","Apelação, art. 593, I, do CPP, à 1ª Vara Criminal de Florianópolis, com razões ao TJSC."],
+["P2","o-nul",0.85,"Juiz que perguntou antes das partes","Nulidade da instrução. As partes perguntam primeiro, art. 212 do CPP.","Na prova de hoje, aponte também o prejuízo concreto, art. 563 do CPP."],
+["P3","g-erro",0.85,"Réu que não sabia da idade do comparsa","Erro de tipo, art. 20 do CP. Absolvição da corrupção de menores."],
+["P4","n-dos",0.85,"Pena-base por ações em curso e réu menor de 21","Mínimo legal, Súmula 444 do STJ, e atenuante da menoridade, art. 65, I, do CP."],
+["P5","g-lei",0.65,"Aumento pela arma criado depois do crime","Lei mais grave não volta no tempo, art. 5º, XL, da CF."],
+["P6","g-iter",0.50,"Roubo em que o agente não teve a posse da coisa","Tentativa, art. 14, II, do CP. Compare com a Súmula 582 do STJ."],
+["P7","n-reg",0.40,"Regime inicial","Semiaberto ou aberto, conforme a pena refeita, art. 33 do CP."],
+["1A","g-ili",0.65,"Leigo que faz atendimento médico para salvar alguém","Estado de necessidade, art. 24 do CP."],
+["1B","n-con",0.60,"Vários atos de exercício ilegal da medicina","Crime único. O tipo é habitual e já supõe a repetição."],
+["2A","c-queixa",0.60,"Queixa com procuração comum","Falta procuração com poderes especiais, art. 44 do CPP."],
+["2B","g-erro",0.65,"Quis danificar a coisa e feriu uma pessoa","Resultado diverso do pretendido, art. 74 do CP: responde por lesão culposa."],
+["3A","r-rese",0.60,"Recurso contra a rejeição da denúncia","Recurso em sentido estrito, art. 581, I, do CPP."],
+["3B","g-cul",0.65,"Crime cometido por paixão","Não exclui a imputabilidade, art. 28, I, do CP."],
+["4A","o-jec",0.60,"Recurso contra a sentença que aplica a transação","Apelação, arts. 76, § 5º, e 82 da Lei 9.099/1995."],
+["4B","e-out",0.65,"Transação em lesão no trânsito com excesso de velocidade","Não cabe se passou em mais de 50 km/h do limite, art. 291, § 1º, III, do CTB."]]);
+
+P(32,"2021.1","Memoriais","c-memo","5 dias. Último dia: 25/01/2021",F+"635/1877857_XXXII%20Exame%20Penal%20-%20SEGUNDA%20FASE.pdf",F+"635/767811_GABARITO%20JUSTIFICADO%20-%20DIREITO%20PENAL%2011.08%20-%20REVISADA.pdf",[
+["P1","c-memo",0.40,"Peça certa, endereçamento, prazo e fechamento","Memoriais, art. 403, § 3º, do CPP, à 5ª Vara Criminal de Porto Alegre."],
+["P2","n-pun",1.00,"Lesão leve sem representação da vítima","Decadência, art. 38 do CPP. Extingue a punibilidade, art. 107, IV, do CP. A ação depende de representação, art. 88 da Lei 9.099/1995."],
+["P3","o-jec",0.50,"Suspensão do processo que o MP não ofereceu","Nulidade. Cabia a proposta, art. 89 da Lei 9.099/1995. A vítima era homem, e a Lei Maria da Penha não se aplica."],
+["P4","g-ili",1.30,"Lesão causada para fugir de um perigo atual","Estado de necessidade, arts. 23, I, e 24 do CP. Absolvição, art. 386, VI, do CPP."],
+["P5","n-dos",0.20,"Pena-base","Mínimo legal, art. 59 do CP."],
+["P6","n-dos",0.30,"Reincidência por contravenção anterior","Afastar. O art. 63 do CP exige crime anterior."],
+["P7","n-dos",0.60,"Réu maior de 70 anos que reparou o dano","Duas atenuantes, art. 65, I e III, b, do CP."],
+["P8","n-reg",0.40,"Regime inicial","Aberto, art. 33 do CP."],
+["P9","n-sub",0.30,"Benefício subsidiário","Suspensão condicional da pena, art. 77 do CP."],
+["1A","o-pri",0.60,"Prisão em flagrante fora das hipóteses da lei","Ilegal, art. 302 do CPP. Pedir o relaxamento."],
+["1B","g-erro",0.65,"Agente que não sabia da proibição","Erro de proibição, art. 21 do CP."],
+["2A","r-apel",0.65,"Corréu que não recorreu","Recebe o efeito do motivo objetivo, como a tentativa, mas não o do motivo pessoal, art. 580 do CPP."],
+["2B","n-dos",0.60,"Pena-base aumentada por ações em curso","Ilegal, Súmula 444 do STJ."],
+["3A","r-sup",0.60,"Recurso contra habeas corpus negado pelo tribunal","Recurso ordinário ao STJ, art. 105, II, a, da CF."],
+["3B","o-exe",0.65,"Indulto negado por falta de autor incerto","Sanção coletiva é proibida, art. 45, § 3º, da LEP. Falta posterior ao decreto também não impede."],
+["4A","o-anp",0.65,"Acordo de não persecução em violência doméstica","Não cabe, art. 28-A, caput e § 2º, IV, do CPP."],
+["4B","o-aca",0.60,"Vítima que quer participar do processo","Assistente de acusação, arts. 268 e 271 do CPP."]]);
+
+P(31,"2020.1","Recurso em sentido estrito","r-rese","5 dias. Último dia: 16/03/2020",F+"634/1958537_XXXI%20Exame%20Penal%20-%20SEGUNDA%20FASE.pdf",F+"634/303427_GABARITO%20JUSTIFICADO%20-%20DIREITO%20PENAL.pdf",[
+["P1","r-rese",1.10,"Peça certa, retratação, prazo e pedidos","Recurso em sentido estrito contra a pronúncia, art. 581, IV, do CPP, ao Júri de Maricá, com razões ao TJRJ. Pedir a retratação, art. 589, que sozinha vale 0,40."],
+["P2","n-pun",0.85,"Prazo que correu antes da pronúncia","Prescrição pela pena máxima. O prazo cai pela metade, para 10 anos, arts. 109, I, e 115 do CP."],
+["P3","o-nul",0.80,"Audiência feita sem o réu","Nulidade da instrução por violação da ampla defesa, art. 5º, LV, da CF."],
+["P4","g-iter",1.50,"Agente que parou antes de matar","Desistência voluntária, art. 15 do CP: responde só pela lesão já causada. Pedir a desclassificação, art. 419 do CPP."],
+["P5","g-lei",0.75,"Feminicídio em fato anterior à lei que o criou","Afastar a qualificadora. Lei mais grave não volta no tempo, art. 5º, XL, da CF.","Desde a Lei 14.994/2024, o feminicídio é crime próprio, no art. 121-A do CP, e não mais qualificadora."],
+["1A","e-adm",0.60,"Reparação do dano no peculato culposo","Extingue a punibilidade se vem antes da sentença irrecorrível, art. 312, § 3º, do CP."],
+["1B","o-nul",0.65,"Servidor que não foi notificado antes da denúncia recebida","Nulidade, art. 514 do CPP. A Súmula 330 do STJ não se aplica, porque não houve inquérito."],
+["2A","n-con",0.60,"Embriaguez ao volante e lesão grave no trânsito","Consunção. O art. 306 do CTB é absorvido pelo art. 303, § 2º, que já inclui a embriaguez."],
+["2B","o-aca",0.65,"Lesão no trânsito sem representação","O MP pode denunciar. Com embriaguez, a ação é incondicionada, art. 291, § 1º, I, do CTB."],
+["3A","n-sub",0.60,"Restritiva trocada por prisão sem ouvir a defesa","Nula. A conversão exige descumprimento injustificado, art. 44, § 4º, do CP, e defesa prévia."],
+["3B","n-pun",0.65,"Prisão mais de 4 anos após o trânsito em julgado","Prescrição da pretensão executória, arts. 109, V, e 110 do CP."],
+["4A","g-pes",0.65,"Ajuda na fuga depois do furto, sem acordo prévio","Não é participação. Cai a qualificadora do concurso de pessoas, art. 155, § 4º, IV, do CP."],
+["4B","o-pri",0.60,"Suspensão da atividade comercial como cautelar","Exige receio justo de novos crimes, art. 319, VI, do CPP."]]);
+
+P(30,"2019.3","Apelação","r-apel","5 dias. Último dia: 23/09/2019",O+"2019/12/344a0e72-b8c2-4714-a732-a284fea7b208.pdf",F+"633/439753_GABARITO%20JUSTIFICADO%20-%20DIREITO%20PENAL.pdf",[
+["P1","r-apel",0.90,"Peça certa, endereçamento, prazo e pedidos","Apelação, art. 593, I, do CPP, à 3ª Vara Criminal de São Gonçalo, com razões ao TJRJ."],
+["P2","n-pun",0.90,"Lesão culposa no trânsito sem representação","Decadência, art. 38 do CPP e art. 107, IV, do CP. A ação depende de representação, art. 291, § 1º, do CTB e art. 88 da Lei 9.099/1995."],
+["P3","g-tip",0.50,"Homicídio culposo sem prova de imprudência","Absolvição, art. 386, VII, do CPP."],
+["P4","o-cit",0.45,"Condenação por imperícia que a denúncia não narrou","Falta correlação. Era preciso aditar, art. 384 do CPP."],
+["P5","n-dos",0.45,"Agravante da idade da vítima em crime culposo","Afastar. O art. 61, II, h, do CP só vale para crime doloso."],
+["P6","n-con",0.70,"Penas somadas por uma só conduta","Concurso formal, art. 70 do CP, e não material."],
+["P7","n-reg",0.55,"Regime fechado em crime punido com detenção","Não cabe como regime inicial, art. 33 do CP."],
+["P8","n-sub",0.55,"Restritivas negadas pelo tamanho da pena","No crime culposo não há limite de pena, art. 44, I, do CP."],
+["1A","o-pro",0.60,"Busca em quarto de hotel sem ordem do juiz","Prova ilícita. O quarto ocupado é casa, art. 150, § 4º, do CP, art. 5º, XI, da CF e art. 157 do CPP."],
+["1B","e-dro",0.65,"Guardar e trazer consigo a mesma droga","Crime único. O art. 33 da Lei 11.343/2006 tem várias condutas alternativas."],
+["2A","r-apel",0.60,"Recurso contra a absolvição sumária no júri","Apelação, art. 416 do CPP."],
+["2B","o-jur",0.65,"Absolvição sumária por doença mental","Não cabe se a defesa tem outra tese, art. 415, parágrafo único, do CPP."],
+["3A","o-nul",0.65,"Advogado que morreu durante o processo","Nulidade. O réu devia ser intimado para escolher outro, art. 5º, LV, da CF."],
+["3B","n-con",0.60,"Crimes seguidos com penas somadas","Crime continuado, art. 71 do CP."],
+["4A","o-cit",0.60,"Ré presa intimada da sentença por edital","Nula. O preso é intimado pessoalmente, art. 392, I, do CPP."],
+["4B","g-tip",0.65,"Descaminho com imposto de R$ 500","Insignificância: falta tipicidade material."]]);

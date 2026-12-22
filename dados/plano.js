@@ -117,7 +117,7 @@ window.DISCURSIVAS=[
 ];
 /* MÉTODO: ideia, de onde vem, como este site aplica, link. */
 window.METODO=[
-["Treinar peças em quantidade","O Estratégia OAB sugere treinar de 10 a 12 peças em Penal na 2ª fase.","São 11 peças reais e 7 inéditas. O cronograma encaixa cada uma depois do tema dela.","https://oab.estrategia.com/portal/2-fase-oab-47-pecas-estudar-cada-area/"],
+["Treinar peças em quantidade","O Estratégia OAB sugere treinar de 10 a 12 peças em Penal na 2ª fase.","São 18 peças reais e 7 inéditas. O cronograma encaixa 16 das reais e deixa o 42º e o 43º de reserva.","https://oab.estrategia.com/portal/2-fase-oab-47-pecas-estudar-cada-area/"],
 ["Aprender a usar o vade mecum","O que pode e o que não pode na mesa muda o seu preparo.","O tópico Vade mecum resume a regra. Marque o seu desde o primeiro dia.","https://oab.estrategia.com/portal/oab-47-o-que-pode-e-nao-pode-vade-mecum-2-fase/"],
 ["Corrigir pelo padrão da banca","A FGV publica o padrão de resposta com os pontos de cada item.","Cada prova traz o espelho resumido, com pontos, e o link do padrão completo.","https://oab.fgv.br/"]
 ];
@@ -126,13 +126,13 @@ window.PLANO={
  divisao:{pec:4,tema:5,treino:6},
  semanas:[
  {ini:"2026-12-22",fim:"2026-12-27",nome:"Diagnóstico",pec:["v-est","v-ident"],tema:[],treino:["prova:p47"],nota:"Refaça a prova do 47º com tempo e corrija pelo espelho. Se você fez essa prova, compare com o seu espelho oficial. O site aponta por onde começar."},
- {ini:"2026-12-28",fim:"2027-01-03",nome:"Resposta à acusação",pec:["v-red","c-resp"],tema:["o-aca","o-pro","g-tip"],treino:["disc:i-resp","disc:q-prev"]},
- {ini:"2027-01-04",fim:"2027-01-10",nome:"Memoriais e pena",pec:["v-disc","c-memo"],tema:["g-erro","g-iter","n-dos","n-reg"],treino:["disc:i-memo","prova:p37"]},
- {ini:"2027-01-11",fim:"2027-01-17",nome:"Apelação",pec:["r-apel","r-contra"],tema:["n-sub","n-con","e-pat","o-cit"],treino:["disc:i-apel","prova:p40"],nota:"A apelação foi a peça mais cobrada do 37º ao 47º. Dê a ela a melhor semana."},
- {ini:"2027-01-18",fim:"2027-01-24",nome:"Execução e júri",pec:["r-agr","r-rese"],tema:["o-exe","n-pun","o-jur","g-ili"],treino:["disc:i-agr","prova:p38"]},
- {ini:"2027-01-25",fim:"2027-01-31",nome:"Liberdade e leis especiais",pec:["c-lib","r-emb"],tema:["e-org","e-mp","e-dro","o-pri","o-nul"],treino:["disc:i-lib","prova:p39"],nota:"Quem usa o reaproveitamento paga a taxa até 28/01, às 17h."},
- {ini:"2027-02-01",fim:"2027-02-07",nome:"Júri, acordos e competência",pec:["c-hc","r-sup"],tema:["o-anp","o-jec","o-com","g-cul","n-efe"],treino:["disc:i-rese","prova:p41"]},
- {ini:"2027-02-08",fim:"2027-02-14",nome:"O que falta do programa",pec:["r-rev","c-queixa","v-vade"],tema:["e-pes","e-adm","e-out","g-pes","g-lei","o-inc"],treino:["disc:i-contra","prova:p44"],nota:"Assunto novo só até aqui. Se faltar tempo, corte primeiro os de prioridade baixa."},
+ {ini:"2026-12-28",fim:"2027-01-03",nome:"Resposta à acusação",pec:["v-red","c-resp"],tema:["o-aca","o-pro","g-tip"],treino:["disc:i-resp","disc:q-prev","prova:p36"],nota:"As provas do 30º ao 36º entram como treino extra até a semana de 8/02. Se faltar tempo, faça só a peça de cada uma e deixe as questões para depois."},
+ {ini:"2027-01-04",fim:"2027-01-10",nome:"Memoriais e pena",pec:["v-disc","c-memo"],tema:["g-erro","g-iter","n-dos","n-reg"],treino:["disc:i-memo","prova:p37","prova:p32"]},
+ {ini:"2027-01-11",fim:"2027-01-17",nome:"Apelação",pec:["r-apel","r-contra"],tema:["n-sub","n-con","e-pat","o-cit"],treino:["disc:i-apel","prova:p40","prova:p33"],nota:"A apelação foi a peça mais cobrada do 30º ao 47º. Dê a ela a melhor semana."},
+ {ini:"2027-01-18",fim:"2027-01-24",nome:"Execução e júri",pec:["r-agr","r-rese"],tema:["o-exe","n-pun","o-jur","g-ili"],treino:["disc:i-agr","prova:p38","prova:p34"]},
+ {ini:"2027-01-25",fim:"2027-01-31",nome:"Liberdade e leis especiais",pec:["c-lib","r-emb"],tema:["e-org","e-mp","e-dro","o-pri","o-nul"],treino:["disc:i-lib","prova:p39","prova:p35"],nota:"Quem usa o reaproveitamento paga a taxa até 28/01, às 17h."},
+ {ini:"2027-02-01",fim:"2027-02-07",nome:"Júri, acordos e competência",pec:["c-hc","r-sup"],tema:["o-anp","o-jec","o-com","g-cul","n-efe"],treino:["disc:i-rese","prova:p41","prova:p31"]},
+ {ini:"2027-02-08",fim:"2027-02-14",nome:"O que falta do programa",pec:["r-rev","c-queixa","v-vade"],tema:["e-pes","e-adm","e-out","g-pes","g-lei","o-inc"],treino:["disc:i-contra","prova:p44","prova:p30"],nota:"Assunto novo só até aqui. Se faltar tempo, corte primeiro os de prioridade baixa."},
  {ini:"2027-02-15",fim:"2027-02-21",nome:"Simulados completos",pec:[],tema:[],treino:["prova:p45","prova:p46"],nota:"Faça as duas provas à mão, das 13h às 18h. Entre uma e outra, estude só o que a página Onde melhorar indicar."},
  {ini:"2027-02-22",fim:"2027-02-28",nome:"Revisão final e prova",pec:[],tema:[],treino:["disc:q-nul","disc:q-presc","disc:q-livr"],nota:"Revise os cartões, os esqueletos das peças e os seus três pontos fracos. No sábado, separe o vade mecum e descanse. A prova é no domingo, 28/02, e os portões fecham às 12h30."}
  ],
