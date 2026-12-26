@@ -610,7 +610,7 @@ function listaSim(){
   main(topo("Praticar","Simuladões",tot[0]+" questões fechadas e "+tot[1]+" abertas, todas tiradas de provas anteriores da OAB em Penal e Processo Penal. Nenhuma se repete entre os simuladões numerados.")+
   '<div class="g g3">'+SIMULADOES.map(function(s,i){return cartao(i+1,"Simuladão "+(i+1),s[0].length+" fechadas e "+s[1].length+" abertas, 5 horas");}).join("")+'</div>'+
   '<h2>Tudo de uma vez</h2><div class="g g3">'+cartao("tudo","Simuladão com tudo",(tot[0]+tot[1])+" questões, para fazer aos poucos")+'</div>'+
-  '<h2>De onde vêm as questões</h2><ul class="m" style="max-width:70ch"><li>Fechadas: 1ª fase, de 2010 ao 46º Exame. Faltam o 28º, o 42º, o 43º e o 45º, porque não achei o texto com o gabarito.</li><li>Abertas: 2ª fase de Penal, do 7º ao 44º Exame, e uma de 2010 da banca Cespe. As do 45º ao 47º ficam só nas <a href="#/provas">provas inteiras</a>.</li><li>Não achei questão de reabilitação em nenhuma prova. Há três inéditas, no padrão da FGV, nas <a href="#/questoes">questões rápidas</a>.</li><li>O gabarito é o da época. Onde vi que a lei mudou, a questão avisa.</li></ul>');
+  '<h2>De onde vêm as questões</h2><ul class="m" style="max-width:70ch"><li>Fechadas: 1ª fase, de 2010 ao 46º Exame. Faltam o 28º, o 42º, o 43º, o 45º e o 47º, porque não achei o texto com o gabarito.</li><li>Abertas: 2ª fase de Penal, do 7º ao 44º Exame, e uma de 2010 da banca Cespe. As do 45º ao 47º ficam só nas <a href="#/provas">provas inteiras</a>.</li><li>Não achei questão de reabilitação em nenhuma prova. Há três inéditas, no padrão da FGV, nas <a href="#/questoes">questões rápidas</a>.</li><li>O gabarito é o da época. Onde vi que a lei mudou, a questão avisa.</li></ul>');
 }
 
 /* --- sessão de questões reais: prova ou treino --- */
