@@ -152,3 +152,9 @@ main:has(#pop:not([hidden])){padding-bottom:300px}
 @media(min-width:1500px){#qp:has(.esp){columns:auto}}
 .lista li>b,.lista li>.lin{flex:none;max-width:60%}.lista li>a{flex:1}
 tr:last-child th[scope=row]{border-bottom:0}main{overflow-wrap:break-word}
+/* simulado por assunto */
+.sims{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:12px}.simg h2{margin:26px 0 14px}.sima{display:flex;gap:13px;align-items:flex-start;padding:14px 16px;cursor:pointer;border-left:8px solid var(--c)}.sima[hidden],.simg[hidden]{display:none}.sima input{width:22px;height:22px;margin:1px 0 0;accent-color:var(--ok);flex:none}.sima b{display:block;color:var(--ink);line-height:1.3}.sima .lin{gap:6px;margin-top:6px}.sima:has(:checked){background:color-mix(in srgb,var(--c) 14%,var(--bg))}
+.simpe{position:sticky;bottom:0;z-index:9;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;background:var(--bg);border-top:2px solid var(--line);padding:14px 0;margin-top:20px}
+.simn{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 22px;scroll-margin-top:130px}.simn button{min-width:40px;height:40px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink2);font:800 .95rem Nunito,sans-serif;cursor:pointer}.simn .ok{background:color-mix(in srgb,var(--ok) 22%,var(--bg));border-color:var(--ok)}.simn [aria-current]{outline:3px solid var(--pri);outline-offset:1px}
+.q>p.enun{font-weight:500;font-size:1.06rem;line-height:1.65;color:var(--ink)}.q .exp .esp-a{font-weight:500}
+@media(max-width:900px){.simpe{bottom:72px}}

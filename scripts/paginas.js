@@ -9,7 +9,7 @@ const slug = x => x.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "
 
 const rotas = {
   "materias": "Matérias", "edital": "Programa em lista", "revisoes": "Revisões", "onde-melhorar": "Onde melhorar",
-  "caderno": "Itens de prova por assunto", "provas": "Provas da OAB em Penal", "questoes": "Questões rápidas", "discursivas": "Casos inéditos",
+  "caderno": "Itens de prova por assunto", "provas": "Provas da OAB em Penal", "questoes": "Questões rápidas", "discursivas": "Casos inéditos", "simulado-por-assunto": "Simulado por assunto",
   "desempenho": "Desempenho", "conquistas": "Conquistas", "cronograma": "Cronograma", "o-que-mais-cai": "O que mais cai",
   "exame": "48º Exame: regras e datas", "metodo": "Método"
 };

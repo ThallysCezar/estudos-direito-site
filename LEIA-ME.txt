@@ -12,6 +12,8 @@ O que atualizar
                        O peso de cada assunto no site sai deste arquivo
 
 Outros arquivos
+  dados/simulado.js    simulado por assunto: questões reais da OAB, uma fechada
+                       e uma aberta por assunto, com gabarito e pontos da banca
   dados/t-*.js         temas, cartões e questões rápidas. Acrescente cartões e
                        questões só no fim da lista, para não trocar o progresso salvo
   scripts/paginas.js   gera os endereços do site publicado

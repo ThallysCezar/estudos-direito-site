@@ -9,13 +9,14 @@ var semTags=function(s){return s.replace(/<[^>]+>/g," ");};
 var norm=function(s){return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");};
 var TP={}; TOPICOS.forEach(function(t){TP[t.id]=t;});
 var PV={}; PROVAS.forEach(function(p){PV[p.id]=p;});
+var SI={}; SIMULADO.forEach(function(a){SI[a.id]=a;});
 var DS={}; DISCURSIVAS.forEach(function(d){DS[d.id]=d;});
 
 /* ---------- endereços ----------
    No site publicado os endereços são limpos (/topico/como-identificar-a-peca/). Aberto como arquivo, o navegador só aceita "#/".
    O código usa sempre a forma interna "#/t/id"; U() traduz para a que o visitante vê. */
 var WEB=location.protocol!=="file:", RAIZ=WEB?new URL(document.documentElement.dataset.raiz||"./",location.href.split(/[?#]/)[0]).pathname:"";
-var NOMES={t:"topico",disc:"discursiva",raiox:"o-que-mais-cai",diag:"onde-melhorar"}, ROTA="#/";
+var NOMES={t:"topico",disc:"discursiva",simulado:"simulado-por-assunto",raiox:"o-que-mais-cai",diag:"onde-melhorar"}, ROTA="#/";
 var slug=function(x){return norm(x).replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");};
 var SL={t:{},m:{}};TOPICOS.forEach(function(t){SL.t[slug(t.t)]=t.id;});Object.keys(MATERIAS).forEach(function(m){SL.m[slug(MATERIAS[m].n)]=m;});
 function U(h){if(!WEB)return h;var p=h.slice(2).split("/"),a=p[0];if(!a)return RAIZ;
@@ -40,7 +41,7 @@ function pl(n,a,b){return n+" "+(n===1?a:b);}
 function num(n){return String(Math.round(n*10)/10).replace(".",",");}
 
 /* ---------- estado ---------- */
-var VAZIO={pts:0,pk:{},meta:50,hj:{},tema:"escuro",som:0,est:{},fc:{},q:{},pv:{},hist:[],dias:{},disc:{},cr:{},ct:{},horas:15,ult:"",pomo:{}};
+var VAZIO={pts:0,pk:{},meta:50,hj:{},tema:"escuro",som:0,est:{},fc:{},q:{},pv:{},hist:[],dias:{},disc:{},cr:{},ct:{},si:{},sm:{},horas:15,ult:"",pomo:{}};
 function limpo(o){var r=JSON.parse(JSON.stringify(VAZIO));Object.keys(r).forEach(function(k){if(o&&o[k]!=null&&typeof o[k]===typeof r[k]&&Array.isArray(o[k])===Array.isArray(r[k]))r[k]=o[k];});return r;}
 function tema(){document.documentElement.dataset.tema=S.tema;}
 var S; try{S=limpo(JSON.parse(localStorage.getItem(CH)||"{}"));}catch(e){S=limpo({});}
@@ -152,7 +153,7 @@ function lado(){
   var A=function(h,i,t,b){return '<a href="'+h+'"'+(on(h)?' aria-current="page"':"")+'>'+ic(i)+'<span>'+t+'</span>'+(b?'<span class="n">'+b+'</span>':"")+'</a>';};
   $("#lado").innerHTML=L('<a class="marca" href="#/">'+siri()+'<span><b>Rumo à OAB</b><span>'+f+' de '+n+' tópicos</span></span></a>'+
   '<button class="btbusca" data-a="busca">'+ic("busca")+'<span>Buscar</span><kbd>Ctrl K</kbd></button><nav aria-label="Principal">'+A("#/","raio","Trilha")+A("#/diag","mira","Onde melhorar")+A("#/materias","mat","Matérias")+A("#/edital","ok","Programa")+A("#/revisoes","rev","Revisões",rev)+
-  '<p class="gr">Praticar</p>'+A("#/provas","edi","Provas da OAB")+A("#/discursivas","dis","Casos inéditos")+A("#/caderno","cad","Itens por assunto",errosCT().length)+A("#/questoes","ine","Questões rápidas",er)+
+  '<p class="gr">Praticar</p>'+A("#/provas","edi","Provas da OAB")+A("#/simulado","prv","Simulado por assunto",(S.sm.ids||[]).length&&!S.sm.f?S.sm.ids.length:0)+A("#/discursivas","dis","Casos inéditos")+A("#/caderno","cad","Itens por assunto",errosCT().length)+A("#/questoes","ine","Questões rápidas",er)+
   '<p class="gr">Acompanhar</p>'+A("#/desempenho","desc","Desempenho")+A("#/conquistas","trof","Conquistas")+A("#/cronograma","cro","Cronograma")+A("#/raiox","pie","O que mais cai")+
   '<p class="gr">Exame</p>'+A("#/exame","prev","Regras e datas")+A("#/metodo","met","Método")+'</nav>'+
   
@@ -474,17 +475,21 @@ function dois(b,t,f){if(b.dataset.cf){f();return;}var o=b.textContent;b.dataset.
 var CONS={mat:["Você não sabia a matéria","Releia o conteúdo, faça os cartões e só depois volte aos itens de prova."],tese:["Você sabia, mas não viu a tese no caso","Treine leitura: em cada caso, sublinhe data, idade, local e ato do juiz, e pergunte o que ajuda o cliente. Faça mais casos e menos teoria."],art:["Faltou o artigo ou a súmula","Treine o índice do vade mecum. Ache cada artigo em menos de 1 minuto e escreva-o ao fim de toda resposta."],esc:["Faltou tempo ou clareza","Use a fórmula: resposta direta, fato do caso e artigo. Escreva à mão com relógio, 25 minutos por questão."]};
 function minus(s){return s.charAt(0).toLowerCase()+s.slice(1);}
 function fontes(so){var o=[];
+  if(so==="simulado"){S.sm.ids.forEach(function(id){var a=SI[id],v=(S.sm.k||{})[id]||{},m=(S.sm.m||{})[id]||{};if(temAb(a))a.d.k.forEach(function(x){if(v[x[0]])o.push(pontoSim(a,x,v[x[0]],m[x[0]]));});});return o;}
   if(so){var a=S.pv[so]||{r:{},m:{}};PV[so].itens.forEach(function(i){if(!i.nula&&a.r[i.n])o.push({t:i.t,pts:i.pts,v:VAL[a.r[i.n]],mot:(a.m||{})[i.n],q:i.q,o:PV[so].ex+"º, "+minus(nomeItem(i.n))});});return o;}
+  Object.keys(S.si).forEach(function(k){var a=k.split("#"),x=a[1]&&itemSim(a[0],a[1]),c=S.si[k];if(x)o.push(pontoSim(SI[a[0]],x,c.r,c.mot));});
   Object.keys(S.ct).forEach(function(k){var x=IT[k],c=S.ct[k];if(x&&!x.i.nula)o.push({t:x.i.t,pts:x.i.pts,v:VAL[c.r]||0,mot:c.mot,q:x.i.q,o:x.p.ex+"º, "+minus(nomeItem(x.i.n))});});
   Object.keys(S.disc).forEach(function(id){var d=DS[id],s=S.disc[id];if(d&&s.ok&&s.k)d.k.forEach(function(q,i){if(s.k[i])o.push({t:q[2],pts:q[1],v:VAL[s.k[i]]||0,mot:(s.m||{})[i],q:q[0],o:"caso "+d.t});});});return o;}
 function diag(so){var M={},mot={},tot=0,per=0;
-  var g=function(t){return M[t]=M[t]||{t:t,tt:0,per:0,n:0,rap:0,car:0,it:[]};};
+  var g=function(t){return M[t]=M[t]||{t:t,tt:0,per:0,n:0,rap:0,car:0,fec:0,it:[]};};
   fontes(so).forEach(function(x){var m=g(x.t),p=x.pts*(1-x.v);m.tt+=x.pts;m.per+=p;m.n++;tot+=x.pts;per+=p;if(p){m.it.push(x);mot[x.mot||"?"]=(mot[x.mot||"?"]||0)+p;}});
   if(!so){Object.keys(S.q).forEach(function(k){var t=k.split("#")[0],r=S.q[k];if(TP[t]&&r.err)g(t).rap++;});
     Object.keys(S.fc).forEach(function(k){var t=k.split("#")[0];if(TP[t]&&S.fc[k].b<0)g(t).car++;});}
-  var l=Object.keys(M).map(function(t){var m=M[t],e=m.per+.15*m.rap+.05*m.car,b=m.tt+.15*m.rap+.05*m.car;m.e=e;m.taxa=b?e/(b+.3):0;m.imp=m.taxa*Math.max(PESO[t]/PROVAS.length,.1);return m;}).filter(function(m){return m.e>0;});
+  if(!so)Object.keys(S.si).forEach(function(k){if(SI[k]&&!S.si[k].ok)g(SI[k].t).fec++;});
+  else if(so==="simulado")S.sm.ids.forEach(function(id){if(temFe()&&S.sm.r[id]!=null&&S.sm.r[id]!==SI[id].f.c)g(SI[id].t).fec++;});
+  var l=Object.keys(M).map(function(t){var m=M[t],x=.3*m.fec+.15*m.rap+.05*m.car,e=m.per+x,b=m.tt+x;m.e=e;m.taxa=b?e/(b+.3):0;m.imp=m.taxa*Math.max(PESO[t]/PROVAS.length,.1);return m;}).filter(function(m){return m.e>0;});
   return {l:l.slice().sort(function(a,b){return b.imp-a.imp;}),p:l.filter(function(m){return m.per>0;}).sort(function(a,b){return b.per-a.per;}),tot:tot,per:per,mot:mot};}
-function porque(m){var a=[];if(m.per)a.push("perdeu "+n2(m.per)+" de "+n2(m.tt)+" pontos");if(m.rap)a.push(pl(m.rap,"questão rápida errada","questões rápidas erradas"));if(m.car)a.push(pl(m.car,"cartão esquecido","cartões esquecidos"));return a.join(", ");}
+function porque(m){var a=[];if(m.per)a.push("perdeu "+n2(m.per)+" de "+n2(m.tt)+" pontos");if(m.fec)a.push(pl(m.fec,"questão fechada errada","questões fechadas erradas"));if(m.rap)a.push(pl(m.rap,"questão rápida errada","questões rápidas erradas"));if(m.car)a.push(pl(m.car,"cartão esquecido","cartões esquecidos"));return a.join(", ");}
 function motivoDe(m){var c={},b="";m.it.forEach(function(x){if(x.mot){c[x.mot]=(c[x.mot]||0)+x.pts*(1-x.v);if(!b||c[x.mot]>c[b])b=x.mot;}});return b;}
 /* três assuntos, com o que fazer em cada um */
 function plano(d,n){return '<ol class="plan">'+d.l.slice(0,n).map(function(m){var t=TP[m.t],mo=motivoDe(m),cs=DISCURSIVAS.filter(function(x){return !(S.disc[x.id]||{}).ok&&x.k.some(function(k){return k[2]===m.t;});})[0],it=itensDe({t:m.t}).length;
@@ -520,6 +525,84 @@ R.revisoes=function(){
   $("#fc").innerHTML=L(c.length?'<div class="cx chama">'+siri("estuda")+'<div><h3>'+pl(c.length,"cartão","cartões")+' para hoje</h3><p class="m">Cada um que você lembra vale '+PT.cartao+' pontos.</p><button class="btn pri" id="vai">Começar</button></div></div>':'<div class="cx chama">'+siri()+'<div><h3>Nenhum cartão para hoje</h3><p class="m">Os cartões de um tópico entram aqui quando você marca o tópico como estudado.</p></div></div>');
   if(c.length)$("#vai").onclick=function(){main('<div id="ses"></div>');sessao($("#ses"),mistura(c).slice(0,20).map(function(x){return {f:x.k,t:x.t,x:x.f};}),function(r){return {t:"Cartões revisados",p:"Você lembrou "+r.c+" de "+r.n+" de primeira.",h:"#/revisoes",b:"Voltar às revisões"};},"#/revisoes");};
 };
+
+/* --- simulado por assunto ---
+   S.sm guarda o simulado aberto: ids, tp ("" as duas|"f" fechadas|"a" abertas), r alternativa, x texto, k e m correção das abertas, s segundos, f entregue.
+   S.si guarda o último resultado de cada questão: "id" para a fechada, "id#A" para o item da aberta. Itens de provas do 30º em diante vão para S.ct, para não contar em dobro. */
+function itemSim(id,l){var a=SI[id];return a&&a.d?a.d.k.filter(function(x){return x[0]===l;})[0]:null;}
+function pontoSim(a,x,r,mot){return {t:x[2],pts:x[1],v:VAL[r]||0,mot:mot,q:x[3],o:"simulado, "+a.d.ex+", questão "+a.d.num+", letra "+x[0]};}
+function temAb(a){return S.sm.tp!=="f"&&!!a.d;}
+function temFe(){return S.sm.tp!=="a";}
+function chaveSim(a,l){var k="p"+parseInt(a.d.ex,10)+"#"+a.d.num+l;return IT[k]?{o:S.ct,k:k}:{o:S.si,k:a.id+"#"+l};}
+function minSim(ids,tp){return ids.reduce(function(n,id){return n+(tp!=="a"?3:0)+(tp!=="f"&&SI[id].d?20:0);},0);}
+var sf={ids:[],tp:"",b:""};
+R.simulado=function(){if((S.sm.ids||[]).length&&S.sm.ids.every(function(i){return SI[i];}))fazSimulado();else escolheSimulado();};
+function escolheSimulado(){
+  var nota=function(a){var f=S.si[a.id],o="";if(f)o+='<span class="tag '+(f.ok?"ok":"at")+'">fechada '+(f.ok?"certa":"errada")+'</span>';
+    if(a.d){var g=0,n=0;a.d.k.forEach(function(x){var c=chaveSim(a,x[0]),v=c.o[c.k];if(v){n++;g+=x[1]*(VAL[v.r]||0);}});if(n)o+='<span class="tag '+(g>=.75?"ok":"at")+'">aberta '+n2(g)+'</span>';}
+    else o+='<span class="tag">só fechada</span>';return o;};
+  main(topo("Praticar","Simulado por assunto","Questões reais de provas antigas da OAB: uma fechada, da 1ª fase, e uma aberta, da 2ª fase, em cada assunto. Escolha os assuntos, responda e veja o que mais pesou.")+
+  '<div class="cx"><div class="lin entre"><label class="f" style="flex:1;min-width:220px">Procurar assunto<input type="search" id="sb" placeholder="Ex.: nulidades" value="'+esc(sf.b)+'"></label><label class="f">Questões<select id="stp">'+[["","Aberta e fechada"],["f","Só fechadas"],["a","Só abertas"]].map(function(o){return '<option value="'+o[0]+'"'+(o[0]===sf.tp?" selected":"")+'>'+o[1]+'</option>';}).join("")+'</select></label></div>'+
+  '<p class="lin" style="margin:16px 0 0"><button class="btn mini" data-s="todos">Marcar todos</button><button class="btn mini" data-s="sorte">Sortear 5</button><button class="btn mini" data-s="novos">Ainda não feitos</button><button class="btn mini" data-s="fracos">Meus pontos fracos</button><button class="btn mini lim" data-s="limpa">Limpar</button></p></div>'+
+  Object.keys(SIMGRUPOS).map(function(g){return '<section class="simg"><div class="lin entre"><h2>'+SIMGRUPOS[g]+'</h2><button class="btn mini lim" data-g="'+g+'">Marcar o grupo</button></div><div class="sims">'+SIMULADO.filter(function(a){return a.g===g;}).map(function(a){return '<label class="cx sima" data-n="'+esc(norm(a.n))+'" '+mc(TP[a.t].m)+'><input type="checkbox" value="'+a.id+'"><span><b>'+a.n+'</b><span class="lin">'+nota(a)+'</span></span></label>';}).join("")+'</div></section>';}).join("")+
+  '<p class="m" id="snada" hidden>Nenhum assunto com esse nome.</p><p class="m p" style="margin-top:22px">Faltam questões em dois pontos. Não achei questão da FGV sobre reabilitação, e crimes contra a família só tem a fechada. A aberta de ação civil ex delicto é de 2010, quando a banca era o Cespe.</p>'+
+  '<div class="simpe"><span id="sct" role="status"></span><button class="btn pri" id="svai">Começar</button></div>');
+  var el=$("#conteudo"),cs=$$(".sima input",el);
+  function pinta(){cs.forEach(function(c){c.checked=sf.ids.indexOf(c.value)>=0;});var n=sf.ids.length,q=sf.ids.reduce(function(s,i){return s+(sf.tp!=="a"?1:0)+(sf.tp!=="f"&&SI[i].d?1:0);},0),m=minSim(sf.ids,sf.tp),h=Math.floor(m/60);
+    $("#sct").innerHTML=n?'<b>'+pl(n,"assunto","assuntos")+'</b>, '+pl(q,"questão","questões")+', cerca de '+(h?h+" h"+(m%60?" "+m%60+" min":""):m+" min"):"Escolha pelo menos um assunto.";$("#svai").disabled=!q;
+    $$("[data-g]",el).forEach(function(b){var l=SIMULADO.filter(function(a){return a.g===b.dataset.g;});b.textContent=l.every(function(a){return sf.ids.indexOf(a.id)>=0;})?"Desmarcar o grupo":"Marcar o grupo";});}
+  function filtra(){var q=norm(sf.b.trim()),v=0;$$(".sima",el).forEach(function(x){x.hidden=x.dataset.n.indexOf(q)<0;if(!x.hidden)v++;});$$(".simg",el).forEach(function(x){x.hidden=!$(".sima:not([hidden])",x);});$("#snada").hidden=!!v;}
+  pinta();filtra();
+  $("#sb").oninput=function(){sf.b=this.value;filtra();};$("#stp").onchange=function(){sf.tp=this.value;pinta();};
+  cs.forEach(function(c){c.onchange=function(){sf.ids=cs.filter(function(x){return x.checked;}).map(function(x){return x.value;});pinta();};});
+  el.onclick=function(e){var b=e.target.closest("button");if(!b)return;var g=b.dataset.g,s=b.dataset.s,t=SIMULADO.map(function(a){return a.id;});
+    if(g){var l=SIMULADO.filter(function(a){return a.g===g;}).map(function(a){return a.id;}),tem=l.every(function(i){return sf.ids.indexOf(i)>=0;});sf.ids=t.filter(function(i){return l.indexOf(i)>=0?!tem:sf.ids.indexOf(i)>=0;});pinta();}
+    else if(s){var fr=s==="fracos"?diag().l.slice(0,8).map(function(m){return m.t;}):[];
+      var n=s==="todos"?t:s==="limpa"?[]:s==="sorte"?mistura(t).slice(0,5):t.filter(function(i){var a=SI[i];return s==="novos"?!S.si[i]&&!(a.d&&a.d.k.some(function(x){var c=chaveSim(a,x[0]);return c.o[c.k];})):fr.indexOf(a.t)>=0||(a.d&&a.d.k.some(function(x){return fr.indexOf(x[2])>=0;}));});
+      if(!n.length&&s!=="limpa")return avisa(s==="novos"?"Você já fez todos os assuntos.":"Ainda não há pontos fracos. Corrija um simulado ou uma prova antes.");sf.ids=n;pinta();}
+    else if(b.id==="svai"){var ids=sf.ids.filter(function(i){return sf.tp!=="a"||SI[i].d;});S.sm={ids:mistura(ids),tp:sf.tp,r:{},x:{},k:{},m:{},s:0,f:0,i:0};salva();rota();}};
+}
+function fazSimulado(){
+  var m=S.sm,n=m.ids.length,ini=m.f?0:Date.now(),tempo=function(){return m.s+(ini?(Date.now()-ini)/1000:0);};
+  ["r","x","k","m"].forEach(function(k){m[k]=m[k]||{};});m.i=Math.min(m.i||0,n-1);
+  main(topo('<a href="#/simulado">Simulado por assunto</a>',m.f?"Correção do simulado":"Simulado em andamento",m.f?"As fechadas já estão corrigidas. Nas abertas, compare o que você escreveu com o padrão e marque cada letra com rigor.":"Responda sem consultar o site. O vade mecum pode. O gabarito só aparece quando você entregar.")+
+  '<div class="fixa lin entre"><span class="tempo" id="tm"></span><span class="lin"><button class="btn mini lim" id="ssai">'+(m.f?"Novo simulado":"Descartar")+'</button>'+(m.f?"":'<button class="btn mini pri" id="sfim">Entregar</button>')+'</span></div><div id="sres"></div><nav class="simn" id="sn" aria-label="Assuntos do simulado"></nav><div id="sq"></div>');
+  function guarda(){m.s=tempo();if(ini)ini=Date.now();salva();}
+  function falta(id){var a=SI[id];return temAb(a)&&a.d.k.some(function(x){return !(m.k[id]||{})[x[0]];});}
+  function respondeu(id){return (!temFe()||m.r[id]!=null)&&(!temAb(SI[id])||!!(m.x[id]||"").trim());}
+  function nav(){$("#sn").innerHTML=m.ids.map(function(id,i){var c=m.f?(falta(id)?"":"ok"):respondeu(id)?"ok":"";return '<button data-i="'+i+'" class="'+c+'"'+(i===m.i?' aria-current="true"':"")+' aria-label="Assunto '+(i+1)+(m.f?": "+SI[id].n:"")+(c?(m.f?", corrigido":", respondido"):"")+'">'+(i+1)+'</button>';}).join("");}
+  function tela(){var id=m.ids[m.i],a=SI[id],h="",f=a.f,r=m.r[id];
+    h+='<p class="k">Assunto '+(m.i+1)+' de '+n+'</p><h2 style="margin-top:4px">'+a.n+'</h2>';
+    if(temFe())h+='<section class="q"><p class="k">Questão fechada, '+f.ex+', 1ª fase, questão '+f.num+'</p><p class="enun">'+esc(f.q)+'</p><div class="alts">'+f.alt.map(function(t,i){var c=m.f?(i===f.c?" certa":i===r?" errada":""):"";return '<button class="alt'+c+'" data-r="'+i+'" aria-pressed="'+(r===i)+'"'+(m.f?" disabled":"")+'><b>'+"ABCD"[i]+'</b><span>'+esc(t)+'</span></button>';}).join("")+'</div>'+
+      (m.f?'<div class="exp"><b>'+(r==null?"Em branco.":r===f.c?"Você acertou.":"Você errou.")+' Gabarito: '+"ABCD"[f.c]+'.</b> '+f.e+' <a href="#/t/'+a.t+'">Estudar '+TP[a.t].t+'</a>'+(f.av?'<p class="esp-a" style="margin:12px 0 0"><b>Atenção.</b> '+f.av+'</p>':"")+'</div>':"")+'</section>';
+    if(temAb(a)){var d=a.d;h+='<section class="q"><p class="k">Questão aberta, '+d.ex+', 2ª fase, questão '+d.num+', vale 1,25</p><p class="enun">'+esc(d.q)+'</p>'+d.k.map(function(x){return '<p class="enun"><b>'+x[0]+')</b> '+esc(x[5])+' <span class="m">('+n2(x[1])+')</span></p>';}).join("")+
+      '<label class="k" for="tx">Sua resposta</label><textarea id="tx" spellcheck="false" style="min-height:200px"'+(m.f?" readonly":"")+'></textarea>'+(m.f?"":'<p class="m p" style="margin-top:8px">Se escrever à mão, escreva só "no papel" aqui. O texto é salvo sozinho.</p>')+'</section>';
+      if(m.f)h+='<section class="qg" id="esp"><h3>Padrão da banca, resumido</h3>'+(d.av?'<p class="esp-a" style="margin-top:12px"><b>Atenção à lei.</b> '+d.av+'</p>':"")+d.k.map(function(x){return linhaItem(x[0],"Letra "+x[0],x[1],x[3],x[4],{r:(m.k[id]||{})[x[0]],mot:(m.m[id]||{})[x[0]]},"",x[2]);}).join("")+'</section>';}
+    h+='<div class="lin entre" style="margin-top:20px"><button class="btn lim" data-v="-1"'+(m.i?"":" disabled")+'>Anterior</button>'+(m.i<n-1?'<button class="btn pri" data-v="1">Próximo assunto</button>':m.f?"":'<button class="btn pri" data-fim>Entregar</button>')+'</div>';
+    $("#sq").innerHTML=L(h);var tx=$("#tx");if(tx){tx.value=m.x[id]||"";tx.oninput=function(){m.x[id]=tx.value;clearTimeout(fazSimulado.t);fazSimulado.t=setTimeout(guarda,400);nav();};}nav();}
+  function vai(i){m.i=i;guarda();tela();$("#sn").scrollIntoView({block:"start"});var b=$('#sn [aria-current]');if(b)b.focus({preventScroll:true});}
+  function res(){if(!m.f)return;var c=0,g=0,t=0,ft=0;var ls=m.ids.map(function(id){var a=SI[id],o={a:a,f:null,g:0,t:0,q:0};if(temFe()){o.f=m.r[id]===a.f.c;c+=o.f?1:0;}if(temAb(a))a.d.k.forEach(function(x){var v=(m.k[id]||{})[x[0]];if(v){o.g+=x[1]*VAL[v];o.t+=x[1];}else o.q++;});g+=o.g;t+=o.t;ft+=o.q;return o;});
+    var d=diag("simulado"),pior=function(o){return (o.f===false?.5:0)+(o.t-o.g);};
+    $("#sres").innerHTML=L('<section class="cx" style="margin-bottom:22px"><div class="nums" style="margin:0">'+(temFe()?'<div><b>'+c+' de '+n+'</b><span>fechadas certas</span></div>':"")+(m.tp!=="f"?'<div><b>'+(t?n2(g)+" de "+n2(t):"-")+'</b><span>pontos nas abertas'+(ft?". Faltam "+pl(ft,"letra","letras")+" para corrigir":"")+'</span></div>':"")+'</div></section>'+
+    (ft&&!t&&!d.l.length?"":(d.p.length?'<h2>O que mais pesou</h2>'+pesou(d,8):"")+(d.l.length?'<h2>O que estudar agora</h2>'+plano(d,3):'<p>'+(ft?"Nenhum erro até aqui. Corrija as abertas para fechar o resultado.":"Você acertou tudo neste simulado.")+'</p>')+(d.p.length?'<h2>Por que você perdeu</h2>'+motivos(d):""))+
+    '<details class="fc cx" style="margin:18px 0"'+(res.ab?" open":"")+'><summary>Resultado por assunto</summary><div class="rol"><table><tr><th>Assunto</th>'+(temFe()?'<th>Fechada</th>':"")+(m.tp!=="f"?'<th class="num">Aberta</th>':"")+'</tr>'+ls.slice().sort(function(x,y){return pior(y)-pior(x);}).map(function(o){return '<tr><td><a href="#/t/'+o.a.t+'">'+o.a.n+'</a></td>'+(temFe()?'<td>'+(o.f?"Certa":m.r[o.a.id]==null?"Em branco":"Errada")+'</td>':"")+(m.tp!=="f"?'<td class="num">'+(!o.a.d?"não tem":o.q?"falta corrigir":n2(o.g)+" de "+n2(o.t))+'</td>':"")+'</tr>';}).join("")+'</table></div></details><p class="lin" style="margin-bottom:26px"><a class="btn mini" href="#/diag">Ver o plano com tudo que você já fez</a></p><h2>Correção por assunto</h2>');
+    $("#sres details").ontoggle=function(){res.ab=this.open;};}
+  function entrega(b){var v=m.ids.filter(function(i){return !respondeu(i);}).length;dois(b,v?pl(v,"assunto incompleto","assuntos incompletos")+". Entregar?":"Entregar e corrigir?",function(){
+    guarda();ini=0;m.f=1;m.i=0;if(temFe())m.ids.forEach(function(id){if(m.r[id]==null)return;var ok=m.r[id]===SI[id].f.c;S.si[id]={ok:ok,u:hoje()};ganha("si:"+id,ok?PT.certa:PT.errada);somaHoje("q");});salva();rota();});}
+  $("#conteudo").onclick=function(e){var b=e.target.closest("button");if(!b)return;var id=m.ids[m.i];
+    if(b.id==="sfim"||b.hasAttribute("data-fim"))entrega(b);
+    else if(b.id==="ssai"){var sai=function(){clearTimeout(fazSimulado.t);ini=0;S.sm={};salva();rota();};if(m.f)sai();else dois(b,"Apagar as respostas?",sai);}
+    else if(b.dataset.i!=null&&b.closest("#sn"))vai(+b.dataset.i);
+    else if(b.dataset.v)vai(m.i+ +b.dataset.v);
+    else if(b.classList.contains("alt")){var r=+b.dataset.r;if(m.r[id]===r)delete m.r[id];else m.r[id]=r;$$("#sq .alt").forEach(function(x){x.setAttribute("aria-pressed",String(+x.dataset.r===m.r[id]));});guarda();nav();}
+    else if(b.closest(".esp")){var l=b.closest(".esp").dataset.k,a=SI[id],c=chaveSim(a,l),x=itemSim(id,l),K=m.k[id]=m.k[id]||{},M=m.m[id]=m.m[id]||{},v=b.dataset.r,seq=b.dataset.m;
+      if(v){K[l]=v;if(v==="A")delete M[l];ganha("sa:"+id+"#"+l,v==="A"?PT.prova:PT.provaE);somaHoje("q");}else M[l]=M[l]===seq?"":seq;
+      c.o[c.k]={r:K[l],u:hoje()};if(M[l])c.o[c.k].mot=M[l];salva();
+      var q=document.createElement("div");q.innerHTML=L(linhaItem(l,"Letra "+l,x[1],x[3],x[4],{r:K[l],mot:M[l]},"",x[2]));b.closest(".esp").replaceWith(q.firstChild);var y=scrollY,al=$("#sres").offsetHeight;res();nav();lado();scrollTo(0,y+$("#sres").offsetHeight-al);
+      var z=$('.esp[data-k="'+l+'"] ['+(v?'data-r="'+v:'data-m="'+seq)+'"]');if(z)z.focus({preventScroll:true});}};
+  var rel=function(){$("#tm").textContent=relogio(tempo());},iv=setInterval(rel,1000);rel();res();tela();var sair=function(){if(S.sm===m)guarda();};addEventListener("pagehide",sair);
+  solta=function(){removeEventListener("pagehide",sair);clearInterval(iv);clearTimeout(fazSimulado.t);if(S.sm===m)guarda();};
+}
 
 /* --- casos inéditos --- */
 R.discursivas=function(){main(topo("Praticar","Casos inéditos","Sete peças e oito questões escritas para este site, com espelho e pontos no formato da FGV. Não são de prova.")+
@@ -563,13 +646,13 @@ R.metodo=function(){
   main(topo("Estudar","Método","A 2ª fase se ganha escrevendo. Estude um assunto, escreva, corrija pelo espelho e volte ao que mais tirou ponto.")+
   METODO.map(function(m){return '<section class="sem"><h3>'+m[0]+'</h3><div><p>'+m[1]+' '+link(m[3],"Fonte")+'</p><p><b style="color:var(--ink)">Aqui:</b> '+m[2]+'</p></div></section>';}).join("")+
   '<h2>Uma sessão de 1h30</h2><ol style="max-width:66ch"><li>10 minutos: cartões e tópicos vencidos, em Revisões.</li><li>30 minutos: leia um tópico e escreva, sem olhar, o que lembra.</li><li>35 minutos: responda itens de prova no papel, com o vade mecum.</li><li>15 minutos: corrija, marque o motivo de cada erro e copie o artigo que faltou.</li></ol>'+
-  '<h2>Como o site escolhe o que você deve estudar</h2><p style="max-width:66ch">Para cada assunto, ele calcula a parte dos pontos que você perdeu e multiplica pelo valor médio do assunto nas provas do 30º ao 47º. Itens de prova e casos inéditos contam pelos pontos do espelho. Questões rápidas e cartões contam pouco. "Em parte" vale metade.</p>'+
+  '<h2>Como o site escolhe o que você deve estudar</h2><p style="max-width:66ch">Para cada assunto, ele calcula a parte dos pontos que você perdeu e multiplica pelo valor médio do assunto nas provas do 30º ao 47º. Itens de prova, abertas do simulado e casos inéditos contam pelos pontos do espelho. Questões fechadas, questões rápidas e cartões contam pouco. "Em parte" vale metade.</p>'+
   '<h2>Limites deste site</h2><ul style="max-width:66ch"><li>Os textos e os casos inéditos foram escritos com ajuda de inteligência artificial e podem ter erro. Confira o artigo no seu vade mecum.</li><li>Os espelhos das provas são resumos. O que vale é o padrão completo da FGV, com link em cada prova.</li><li>A sua correção é uma estimativa. O corretor pode dar menos ou mais.</li><li>Lei e jurisprudência mudam. A conferência é de '+br(EXAME.verificadoEm)+'.</li></ul>');
 };
 
 /* ---------- busca ---------- */
 var IDX=null,sel=0,volta=null;
-function indice(){return IDX||(IDX=[["Trilha","#/","Página"],["Onde melhorar: diagnóstico e plano","#/diag","Página"],["Provas da OAB em Penal","#/provas","Página"],["Casos inéditos: peças e questões","#/discursivas","Página"],["Itens de prova por assunto","#/caderno","Página"],["O que mais cai","#/raiox","Página"],["Regras e datas do 48º Exame","#/exame","Página"],["Programa em lista","#/edital","Página"],["Desempenho","#/desempenho","Página"],["Conquistas","#/conquistas","Página"],["Cronograma","#/cronograma","Página"],["Método","#/metodo","Página"],["Revisões","#/revisoes","Página"],["Questões rápidas","#/questoes","Página"]]
+function indice(){return IDX||(IDX=[["Trilha","#/","Página"],["Onde melhorar: diagnóstico e plano","#/diag","Página"],["Provas da OAB em Penal","#/provas","Página"],["Simulado por assunto","#/simulado","Página"],["Casos inéditos: peças e questões","#/discursivas","Página"],["Itens de prova por assunto","#/caderno","Página"],["O que mais cai","#/raiox","Página"],["Regras e datas do 48º Exame","#/exame","Página"],["Programa em lista","#/edital","Página"],["Desempenho","#/desempenho","Página"],["Conquistas","#/conquistas","Página"],["Cronograma","#/cronograma","Página"],["Método","#/metodo","Página"],["Revisões","#/revisoes","Página"],["Questões rápidas","#/questoes","Página"]]
   .concat(TOPICOS.map(function(t){return [t.t,"#/t/"+t.id,MATERIAS[t.m].n,semTags(t.d+" "+t.h+" "+t.pg.join(" ")+" "+t.f.join(" "))];}),PROVAS.map(function(p){return [p.nome,"#/prova/"+p.id,"Prova"];}),DISCURSIVAS.map(function(d){return [d.t,"#/disc/"+d.id,"Caso inédito",d.r];}))
   .map(function(x){return {t:x[0],h:x[1],s:x[2],a:norm(x[0]),b:norm(x[3]||"")};}));}
 function abreBusca(){volta=document.activeElement;$("#busca").hidden=false;$("#busca-q").value="";acha();$("#busca-q").focus();}
