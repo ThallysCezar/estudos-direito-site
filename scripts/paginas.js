@@ -9,7 +9,7 @@ const slug = x => x.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "
 
 const rotas = {
   "materias": "Matérias", "edital": "Programa em lista", "revisoes": "Revisões", "onde-melhorar": "Onde melhorar",
-  "caderno": "Itens de prova por assunto", "provas": "Provas da OAB em Penal", "questoes": "Questões rápidas", "discursivas": "Casos inéditos", "simulado-por-assunto": "Simulado por assunto",
+  "caderno": "Itens de prova por assunto", "provas": "Provas da OAB em Penal", "questoes": "Questões rápidas", "discursivas": "Casos inéditos", "simulados": "Simuladões", "simulados/tudo": "Simuladão com tudo", "simulado-por-assunto": "Simuladões",
   "desempenho": "Desempenho", "conquistas": "Conquistas", "cronograma": "Cronograma", "o-que-mais-cai": "O que mais cai",
   "exame": "48º Exame: regras e datas", "metodo": "Método"
 };
@@ -21,6 +21,7 @@ for (const t of TOPICOS) {
   rotas["licao/" + s] = "Lição: " + t.t;
   rotas["caderno/" + s] = "Itens de prova: " + t.t;
 }
+SIMULADOES.forEach((_, i) => rotas["simulados/" + (i + 1)] = "Simuladão " + (i + 1));
 PROVAS.forEach(p => rotas["prova/" + p.id] = p.nome);
 DISCURSIVAS.forEach(d => rotas["discursiva/" + d.id] = d.t);
 
