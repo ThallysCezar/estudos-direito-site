@@ -602,7 +602,7 @@ function correcao(q,r){var m=q.m,h=function(t){return '<h4>'+t+'</h4>';},L4=func
   if(q.era!=null)x+='<div class="esp-a"><b>O que mudou.</b> '+m.n+'</div>';
   x+=h(q.c<0?"Por que nenhuma serve hoje":r===q.c?"Por que você acertou":"Por que a "+L4(q.c)+" está certa")+'<p>'+m.c+'</p>'+
     h(q.c<0?"Uma a uma":"Por que as outras não servem")+'<ul class="com-a">'+m.a.map(function(t,i){return t?'<li'+(i===r?' class="sua"':"")+'><b>'+"ABCD"[i]+'</b><span>'+t+(i===r?' <em>(sua resposta)</em>':"")+'</span></li>':"";}).join("")+'</ul>'+
-    h("Fundamentação legal")+'<p>'+m.f.charAt(0).toUpperCase()+m.f.slice(1)+'.</p>'+(m.l||[]).map(function(k){var t=LEIS[k];return t?'<details class="lei"><summary>Ler '+t[0]+'</summary>'+t[1]+'</details>':"";}).join("");
+    h("Fundamentação legal")+'<p>'+m.f.charAt(0).toUpperCase()+m.f.slice(1)+'.</p>'+(m.l||[]).map(function(k){var t=LEIS[k];return t?'<details class="lei"><summary>Ler '+t[0]+'</summary>'+t[1]+'<p class="m">Texto do site do Planalto, consultado em 30/12/2026.</p></details>':"";}).join("");
   if(q.era==null&&m.n)x+='<div class="esp-a"><b>Atenção à lei de hoje.</b> '+m.n+'</div>';
   return x+(m.d?h("Dica de prova")+'<p>'+m.d+'</p>':"")+'<p><a href="#/t/'+q.t+'">Estudar '+TP[q.t].t+'</a></p></div>';}
 /* "" ainda não feita, "ok" certa, "at" com erro */
