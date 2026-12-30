@@ -13,6 +13,8 @@ O que atualizar
 
 Outros arquivos
   dados/banco.js       questões reais da OAB: fechadas da 1ª fase e abertas da 2ª
+  dados/comentarios.js correção comentada das fechadas, resposta pela lei de hoje quando
+                       ela mudou e avisos das abertas. Mudou a lei? Atualize aqui
   dados/assuntos.js    tópicos e subtópicos das questões rápidas e a lista de
                        questões de cada simuladão
   dados/t-*.js         temas, cartões e questões rápidas. Acrescente cartões e
