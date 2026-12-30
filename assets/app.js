@@ -40,7 +40,7 @@ function pl(n,a,b){return n+" "+(n===1?a:b);}
 function num(n){return String(Math.round(n*10)/10).replace(".",",");}
 
 /* ---------- estado ---------- */
-var VAZIO={pts:0,pk:{},meta:50,hj:{},tema:"escuro",som:0,est:{},fc:{},q:{},pv:{},hist:[],dias:{},disc:{},cr:{},ct:{},si:{},sb:{},sg:{},sm:{},st:{},sr:{},horas:15,ult:"",pomo:{}};
+var VAZIO={pts:0,pk:{},meta:50,hj:{},tema:"escuro",som:0,est:{},fc:{},q:{},pv:{},hist:[],dias:{},disc:{},cr:{},ct:{},si:{},sb:{},sg:{},sm:{},st:{},sr:{},te:{},horas:15,ult:"",pomo:{}};
 function limpo(o){var r=JSON.parse(JSON.stringify(VAZIO));Object.keys(r).forEach(function(k){if(o&&o[k]!=null&&typeof o[k]===typeof r[k]&&Array.isArray(o[k])===Array.isArray(r[k]))r[k]=o[k];});return r;}
 function tema(){document.documentElement.dataset.tema=S.tema;}
 var S; try{S=limpo(JSON.parse(localStorage.getItem(CH)||"{}"));}catch(e){S=limpo({});}
@@ -148,11 +148,11 @@ var pomo={fim:0,resta:25*60,pausa:false,id:0};
 function lado(){
   var n=DOBC.length,f=DOBC.filter(function(t){return S.est[t.id];}).length,pc=Math.round(100*f/n),c=2*Math.PI*20;
   var rev=vencidos().length+cartoes().length,er=chavesErro().length,r=ROTA;
-  var on=function(h){return r===h||(h==="#/materias"&&/^#\/(t|licao|materias)\//.test(r))||(h==="#/caderno"&&/^#\/caderno/.test(r))||(h==="#/provas"&&/^#\/prova\//.test(r))||(h==="#/simulados"&&/^#\/simulados\//.test(r))||(h==="#/discursivas"&&/^#\/disc\//.test(r));};
+  var on=function(h){return r===h||(h==="#/materias"&&/^#\/(t|licao|materias)\//.test(r))||(h==="#/caderno"&&/^#\/caderno/.test(r))||(h==="#/provas"&&/^#\/prova\//.test(r))||(h==="#/simulados"&&/^#\/simulados\//.test(r))||(h==="#/discursivas"&&/^#\/disc\//.test(r))||(h==="#/teses"&&/^#\/teses\//.test(r));};
   var A=function(h,i,t,b){return '<a href="'+h+'"'+(on(h)?' aria-current="page"':"")+'>'+ic(i)+'<span>'+t+'</span>'+(b?'<span class="n">'+b+'</span>':"")+'</a>';};
   $("#lado").innerHTML=L('<a class="marca" href="#/">'+siri()+'<span><b>Rumo à OAB</b><span>'+f+' de '+n+' tópicos</span></span></a>'+
   '<button class="btbusca" data-a="busca">'+ic("busca")+'<span>Buscar</span><kbd>Ctrl K</kbd></button><nav aria-label="Principal">'+A("#/","raio","Trilha")+A("#/diag","mira","Onde melhorar")+A("#/materias","mat","Matérias")+A("#/edital","ok","Programa")+A("#/revisoes","rev","Revisões",rev)+
-  '<p class="gr">Praticar</p>'+A("#/provas","edi","Provas da OAB")+A("#/simulados","prv","Simuladões",[S.sm,S.st].filter(function(m){return (m.ids||[]).length&&!m.f;}).length)+A("#/discursivas","dis","Casos inéditos")+A("#/caderno","cad","Itens por assunto",errosCT().length)+A("#/questoes","ine","Questões rápidas",er)+
+  '<p class="gr">Praticar</p>'+A("#/provas","edi","Provas da OAB")+A("#/simulados","prv","Simuladões",[S.sm,S.st].filter(function(m){return (m.ids||[]).length&&!m.f;}).length)+A("#/discursivas","dis","Casos inéditos")+A("#/teses","ger","Teses penais")+A("#/caderno","cad","Itens por assunto",errosCT().length)+A("#/questoes","ine","Questões rápidas",er)+
   '<p class="gr">Acompanhar</p>'+A("#/desempenho","desc","Desempenho")+A("#/conquistas","trof","Conquistas")+A("#/cronograma","cro","Cronograma")+A("#/raiox","pie","O que mais cai")+
   '<p class="gr">Exame</p>'+A("#/exame","prev","Regras e datas")+A("#/metodo","met","Método")+'</nav>'+
   
@@ -493,7 +493,7 @@ function dois(b,t,f){if(b.dataset.cf){f();return;}var o=b.textContent;b.dataset.
 /* ---------- diagnóstico: o que mais pesou e o que estudar ----------
    Junta itens de prova, casos inéditos, questões rápidas e cartões esquecidos.
    perdido: pontos que ficaram na mesa. impacto: taxa de perda vezes o que o assunto vale, em média, por prova. */
-var CONS={mat:["Você não sabia a matéria","Releia o conteúdo, faça os cartões e só depois volte aos itens de prova."],tese:["Você sabia, mas não viu a tese no caso","Treine leitura: em cada caso, sublinhe data, idade, local e ato do juiz, e pergunte o que ajuda o cliente. Faça mais casos e menos teoria."],art:["Faltou o artigo ou a súmula","Treine o índice do vade mecum. Ache cada artigo em menos de 1 minuto e escreva-o ao fim de toda resposta."],esc:["Faltou tempo ou clareza","Use a fórmula: resposta direta, fato do caso e artigo. Escreva à mão com relógio, 25 minutos por questão."]};
+var CONS={mat:["Você não sabia a matéria","Releia o conteúdo, faça os cartões e só depois volte aos itens de prova."],tese:["Você sabia, mas não viu a tese no caso","Treine leitura: em cada caso, sublinhe data, idade, local e ato do juiz, e pergunte o que ajuda o cliente. Faça mais casos e menos teoria. O <a href=\"#/teses\">treino de teses</a> é para isso."],art:["Faltou o artigo ou a súmula","Treine o índice do vade mecum. Ache cada artigo em menos de 1 minuto e escreva-o ao fim de toda resposta."],esc:["Faltou tempo ou clareza","Use a fórmula: resposta direta, fato do caso e artigo. Escreva à mão com relógio, 25 minutos por questão."]};
 function minus(s){return s.charAt(0).toLowerCase()+s.slice(1);}
 function fontes(so){var o=[];
   if(/^s[mtr]$/.test(so)){S[so].ids.forEach(function(id){var q=QB[id],k=(S[so].k||{})[id]||{},m=(S[so].m||{})[id]||{};if(q&&q.it)q.it.forEach(function(x){if(k[x[0]])o.push({t:x[2],pts:x[1],v:VAL[k[x[0]]]||0,mot:m[x[0]],q:x[3],o:rot(q.k)+", letra "+x[0]});});});return o;}
@@ -502,15 +502,16 @@ function fontes(so){var o=[];
   Object.keys(S.ct).forEach(function(k){var x=IT[k],c=S.ct[k];if(x&&!x.i.nula)o.push({t:x.i.t,pts:x.i.pts,v:VAL[c.r]||0,mot:c.mot,q:x.i.q,o:x.p.ex+"º, "+minus(nomeItem(x.i.n))});});
   Object.keys(S.disc).forEach(function(id){var d=DS[id],s=S.disc[id];if(d&&s.ok&&s.k)d.k.forEach(function(q,i){if(s.k[i])o.push({t:q[2],pts:q[1],v:VAL[s.k[i]]||0,mot:(s.m||{})[i],q:q[0],o:"caso "+d.t});});});return o;}
 function diag(so){var M={},mot={},tot=0,per=0;
-  var g=function(t){return M[t]=M[t]||{t:t,tt:0,per:0,n:0,rap:0,car:0,fec:0,it:[]};};
+  var g=function(t){return M[t]=M[t]||{t:t,tt:0,per:0,n:0,rap:0,car:0,fec:0,tes:0,it:[]};};
   fontes(so).forEach(function(x){var m=g(x.t),p=x.pts*(1-x.v);m.tt+=x.pts;m.per+=p;m.n++;tot+=x.pts;per+=p;if(p){m.it.push(x);mot[x.mot||"?"]=(mot[x.mot||"?"]||0)+p;}});
   if(!so){Object.keys(S.q).forEach(function(k){var t=k.split("#")[0],r=S.q[k];if(TP[t]&&r.err)g(t).rap++;});
     Object.keys(S.fc).forEach(function(k){var t=k.split("#")[0];if(TP[t]&&S.fc[k].b<0)g(t).car++;});}
+  if(!so)Object.keys(S.te.c||{}).forEach(function(k){var c=S.te.c[k];if(c.err&&TP[c.tp])g(c.tp).tes++;});
   if(!so)Object.keys(S.sb).forEach(function(k){var c=S.sb[k];if(c.ok===false&&TP[c.t])g(c.t).fec++;});
   else if(/^s[mtr]$/.test(so))S[so].ids.forEach(function(id){var q=QB[id],r=S[so].r[id];if(q&&!q.it&&r!=null&&r!==q.c)g(q.t).fec++;});
-  var l=Object.keys(M).map(function(t){var m=M[t],x=.3*m.fec+.15*m.rap+.05*m.car,e=m.per+x,b=m.tt+x;m.e=e;m.taxa=b?e/(b+.3):0;m.imp=m.taxa*Math.max(PESO[t]/PROVAS.length,.1);return m;}).filter(function(m){return m.e>0;});
+  var l=Object.keys(M).map(function(t){var m=M[t],x=.3*m.fec+.15*(m.rap+m.tes)+.05*m.car,e=m.per+x,b=m.tt+x;m.e=e;m.taxa=b?e/(b+.3):0;m.imp=m.taxa*Math.max(PESO[t]/PROVAS.length,.1);return m;}).filter(function(m){return m.e>0;});
   return {l:l.slice().sort(function(a,b){return b.imp-a.imp;}),p:l.filter(function(m){return m.per>0;}).sort(function(a,b){return b.per-a.per;}),tot:tot,per:per,mot:mot};}
-function porque(m){var a=[];if(m.per)a.push("perdeu "+n2(m.per)+" de "+n2(m.tt)+" pontos");if(m.fec)a.push(pl(m.fec,"questão fechada errada","questões fechadas erradas"));if(m.rap)a.push(pl(m.rap,"questão rápida errada","questões rápidas erradas"));if(m.car)a.push(pl(m.car,"cartão esquecido","cartões esquecidos"));return a.join(", ");}
+function porque(m){var a=[];if(m.per)a.push("perdeu "+n2(m.per)+" de "+n2(m.tt)+" pontos");if(m.fec)a.push(pl(m.fec,"questão fechada errada","questões fechadas erradas"));if(m.rap)a.push(pl(m.rap,"questão rápida errada","questões rápidas erradas"));if(m.tes)a.push(pl(m.tes,"questão de tese errada","questões de tese erradas"));if(m.car)a.push(pl(m.car,"cartão esquecido","cartões esquecidos"));return a.join(", ");}
 function motivoDe(m){var c={},b="";m.it.forEach(function(x){if(x.mot){c[x.mot]=(c[x.mot]||0)+x.pts*(1-x.v);if(!b||c[x.mot]>c[b])b=x.mot;}});return b;}
 /* três assuntos, com o que fazer em cada um */
 function plano(d,n){return '<ol class="plan">'+d.l.slice(0,n).map(function(m){var t=TP[m.t],mo=motivoDe(m),cs=DISCURSIVAS.filter(function(x){return !(S.disc[x.id]||{}).ok&&x.k.some(function(k){return k[2]===m.t;});})[0],it=itensDe({t:m.t}).length;
@@ -720,9 +721,18 @@ R.metodo=function(){
   '<h2>Limites deste site</h2><ul style="max-width:66ch"><li>Os textos e os casos inéditos foram escritos com ajuda de inteligência artificial e podem ter erro. Confira o artigo no seu vade mecum.</li><li>Os espelhos das provas são resumos. O que vale é o padrão completo da FGV, com link em cada prova.</li><li>A sua correção é uma estimativa. O corretor pode dar menos ou mais.</li><li>Lei e jurisprudência mudam. A conferência é de '+br(EXAME.verificadoEm)+'.</li></ul>');
 };
 
+/* --- teses penais: código em assets/teses.js e textos em dados/teses.js, carregados só aqui --- */
+var telaTeses=null;
+function baixa(l,ok,no){if(!l.length)return ok();var s=document.createElement("script");s.src=(WEB?RAIZ:"")+l[0];s.onload=function(){baixa(l.slice(1),ok,no);};s.onerror=function(){s.remove();no();};document.head.appendChild(s);}
+R.teses=function(a,b){if(telaTeses)return telaTeses(a,b);
+  main(topo("Praticar","Teses penais")+'<p class="m" id="carrega" role="status">Carregando o treino.</p>');var r=ROTA;
+  baixa([window.TESES_DADOS?"":"dados/teses.js",window.TESES_APP?"":"assets/teses.js"].filter(Boolean),function(){
+    telaTeses=telaTeses||window.TESES_APP({S:function(){return S;},$:$,$$:$$,esc:esc,main:main,topo:topo,ic:ic,ir:ir,L:L,mistura:mistura,ganha:ganha,somaHoje:somaHoje,hoje:hoje,salva:salva,lado:lado,avisa:avisa,PT:PT,siri:siri,festa:festa,tom:tom,pl:pl,n2:n2,TP:TP,VAL:VAL,solta:function(f){solta=f;}});
+    if(ROTA===r)telaTeses(a,b);},function(){var c=$("#carrega");if(c)c.textContent="Não deu para carregar o treino. Confira a internet e recarregue a página.";});};
+
 /* ---------- busca ---------- */
 var IDX=null,sel=0,volta=null;
-function indice(){return IDX||(IDX=[["Trilha","#/","Página"],["Onde melhorar: diagnóstico e plano","#/diag","Página"],["Provas da OAB em Penal","#/provas","Página"],["Simuladões: provas anteriores com tempo","#/simulados","Página"],["Casos inéditos: peças e questões","#/discursivas","Página"],["Itens de prova por assunto","#/caderno","Página"],["O que mais cai","#/raiox","Página"],["Regras e datas do 48º Exame","#/exame","Página"],["Programa em lista","#/edital","Página"],["Desempenho","#/desempenho","Página"],["Conquistas","#/conquistas","Página"],["Cronograma","#/cronograma","Página"],["Método","#/metodo","Página"],["Revisões","#/revisoes","Página"],["Questões rápidas","#/questoes","Página"]]
+function indice(){return IDX||(IDX=[["Trilha","#/","Página"],["Onde melhorar: diagnóstico e plano","#/diag","Página"],["Provas da OAB em Penal","#/provas","Página"],["Simuladões: provas anteriores com tempo","#/simulados","Página"],["Casos inéditos: peças e questões","#/discursivas","Página"],["Itens de prova por assunto","#/caderno","Página"],["O que mais cai","#/raiox","Página"],["Regras e datas do 48º Exame","#/exame","Página"],["Programa em lista","#/edital","Página"],["Desempenho","#/desempenho","Página"],["Conquistas","#/conquistas","Página"],["Cronograma","#/cronograma","Página"],["Método","#/metodo","Página"],["Revisões","#/revisoes","Página"],["Questões rápidas","#/questoes","Página"],["Teses penais: treino","#/teses","Página","inépcia justa causa insuficiência de provas ilicitude nulidade cerceamento fundamentação atipicidade dolo culpa excludentes desclassificação impronúncia absolvição sumária"],["Mapa das teses penais","#/teses/mapa","Página"],["Comparar teses parecidas","#/teses/comparar","Página"]]
   .concat(TOPICOS.map(function(t){return [t.t,"#/t/"+t.id,MATERIAS[t.m].n,semTags(t.d+" "+t.h+" "+t.pg.join(" ")+" "+t.f.join(" "))];}),PROVAS.map(function(p){return [p.nome,"#/prova/"+p.id,"Prova"];}),DISCURSIVAS.map(function(d){return [d.t,"#/disc/"+d.id,"Caso inédito",d.r];}))
   .map(function(x){return {t:x[0],h:x[1],s:x[2],a:norm(x[0]),b:norm(x[3]||"")};}));}
 function abreBusca(){volta=document.activeElement;$("#busca").hidden=false;$("#busca-q").value="";acha();$("#busca-q").focus();}

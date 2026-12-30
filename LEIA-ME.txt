@@ -17,6 +17,8 @@ Outros arquivos
                        questões de cada simuladão
   dados/t-*.js         temas, cartões e questões rápidas. Acrescente cartões e
                        questões só no fim da lista, para não trocar o progresso salvo
+  dados/teses.js       treino de teses penais: teses, comparações e casos inéditos.
+                       A tela fica em assets/teses.js
   scripts/paginas.js   gera os endereços do site publicado
   assets/              aparência e funcionamento
 

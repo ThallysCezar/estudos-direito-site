@@ -23,6 +23,11 @@ for (const t of TOPICOS) {
 }
 SIMULADOES.forEach((_, i) => rotas["simulados/" + (i + 1)] = "Simuladão " + (i + 1));
 PROVAS.forEach(p => rotas["prova/" + p.id] = p.nome);
+require(path.join(raiz, "dados/teses.js"));
+Object.assign(rotas, { "teses": "Teses penais", "teses/mapa": "Mapa das teses", "teses/rapido": "Quiz rápido de teses", "teses/escolha": "Teses: múltipla escolha", "teses/comparar": "Comparar teses parecidas", "teses/passos": "Raciocínio em 5 etapas", "teses/pedido": "Qual é o pedido?", "teses/artigo": "Complete o artigo", "teses/pegadinhas": "Pegadinhas no estilo FGV", "teses/discursiva": "Discursivas de tese" });
+TESES_DADOS.GRUPOS.forEach(g => rotas["teses/comparar/" + g.id] = g.t);
+TESES_DADOS.CASOS.forEach((c, i) => rotas["teses/discursiva/" + c.id] = "Discursiva de tese, caso " + (i + 1));
+Object.keys(TESES_DADOS.TESES).forEach(t => rotas["teses/mapa/" + t] = "Mapa das teses");
 DISCURSIVAS.forEach(d => rotas["discursiva/" + d.id] = d.t);
 
 function pagina(prefixo, titulo) {
